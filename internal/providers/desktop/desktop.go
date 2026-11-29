@@ -15,9 +15,7 @@ import (
 	"chameth.com/glauncher/internal/assets"
 	"chameth.com/glauncher/internal/search"
 	xdesktop "chameth.com/x/desktop"
-
-	"github.com/srwiley/oksvg"
-	"github.com/srwiley/rasterx"
+	xgio "chameth.com/x/ui/gio"
 )
 
 type Provider struct {
@@ -297,7 +295,7 @@ func loadIcon(path string) image.Image {
 	case ".png":
 		img, err = png.Decode(f)
 	case ".svg":
-		img, err = decodeSVG(f, 48)
+		img, err = xgio.RasteriseSVG(f, 48)
 	}
 	if img == nil || err != nil {
 		return nil
@@ -322,17 +320,6 @@ func iconSearchDirs() []string {
 	)
 
 	return dirs
-}
-
-func decodeSVG(f *os.File, size int) (image.Image, error) {
-	icon, err := oksvg.ReadIconStream(f)
-	if err != nil {
-		return nil, err
-	}
-	icon.SetTarget(0, 0, float64(size), float64(size))
-	img := image.NewRGBA(image.Rect(0, 0, size, size))
-	icon.Draw(rasterx.NewDasher(size, size, rasterx.NewScannerGV(size, size, img, img.Bounds())), 1)
-	return img, nil
 }
 
 func resizeIcon(img image.Image, size int) image.Image {

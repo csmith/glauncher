@@ -1,13 +1,10 @@
 package ui
 
 import (
-	"fmt"
 	"image"
 	"image/color"
 	"log"
 	"os"
-	"strconv"
-	"strings"
 	"sync/atomic"
 
 	xgio "chameth.com/x/ui/gio"
@@ -498,40 +495,9 @@ func parseThemeColors(c config.ThemeConfig) themeConfig {
 }
 
 func mustParseColor(s string) color.NRGBA {
-	c, err := parseHexColor(s)
+	c, err := xgio.ParseColor(s)
 	if err != nil {
 		log.Fatalf("invalid colour %q: %v", s, err)
 	}
 	return c
-}
-
-func parseHexColor(s string) (color.NRGBA, error) {
-	s = strings.TrimPrefix(s, "#")
-
-	var r, g, b, a uint8
-	a = 255
-
-	switch len(s) {
-	case 6:
-		v, err := strconv.ParseUint(s, 16, 24)
-		if err != nil {
-			return color.NRGBA{}, fmt.Errorf("invalid hex colour: %w", err)
-		}
-		r = uint8(v >> 16)
-		g = uint8(v >> 8)
-		b = uint8(v)
-	case 8:
-		v, err := strconv.ParseUint(s, 16, 32)
-		if err != nil {
-			return color.NRGBA{}, fmt.Errorf("invalid hex colour: %w", err)
-		}
-		r = uint8(v >> 24)
-		g = uint8(v >> 16)
-		b = uint8(v >> 8)
-		a = uint8(v)
-	default:
-		return color.NRGBA{}, fmt.Errorf("colour must be #RRGGBB or #RRGGBBAA, got %d hex digits", len(s))
-	}
-
-	return color.NRGBA{R: r, G: g, B: b, A: a}, nil
 }
