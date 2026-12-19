@@ -296,8 +296,7 @@ func (a *App) layout(gtx layout.Context) layout.Dimensions {
 		}.Op(),
 	)
 
-	return layout.Flex{Axis: layout.Vertical}.Layout(
-		gtx,
+	return layout.Flex{Axis: layout.Vertical}.Layout(gtx,
 		layout.Rigid(
 			func(gtx layout.Context) layout.Dimensions {
 				return a.layoutInput(gtx)
@@ -322,11 +321,9 @@ func (a *App) layoutInput(gtx layout.Context) layout.Dimensions {
 	gtx.Constraints.Min.Y = h
 	gtx.Constraints.Max.Y = h
 	inset := layout.Inset{Left: unit.Dp(12), Right: unit.Dp(12)}
-	return inset.Layout(
-		gtx,
+	return inset.Layout(gtx,
 		func(gtx layout.Context) layout.Dimensions {
-			return layout.Center.Layout(
-				gtx,
+			return layout.Center.Layout(gtx,
 				func(gtx layout.Context) layout.Dimensions {
 					gtx.Constraints.Min.X = gtx.Constraints.Max.X
 					ed := material.Editor(a.theme, &a.editor, "Search...")
@@ -355,8 +352,7 @@ func (a *App) layoutResults(gtx layout.Context) layout.Dimensions {
 	}
 
 	a.list.Axis = layout.Vertical
-	return a.list.Layout(
-		gtx,
+	return a.list.Layout(gtx,
 		len(a.results),
 		func(gtx layout.Context, index int) layout.Dimensions {
 			return a.layoutResult(gtx, index)
@@ -375,11 +371,9 @@ func (a *App) layoutResult(gtx layout.Context, index int) layout.Dimensions {
 	padding := layout.Inset{Top: unit.Dp(4), Bottom: unit.Dp(4), Left: unit.Dp(12), Right: unit.Dp(12)}
 
 	macro := op.Record(gtx.Ops)
-	dims := padding.Layout(
-		gtx,
+	dims := padding.Layout(gtx,
 		func(gtx layout.Context) layout.Dimensions {
-			return layout.Flex{Axis: layout.Horizontal, Alignment: layout.Middle}.Layout(
-				gtx,
+			return layout.Flex{Axis: layout.Horizontal, Alignment: layout.Middle}.Layout(gtx,
 				layout.Rigid(
 					func(gtx layout.Context) layout.Dimensions {
 						return a.layoutIcon(gtx, r.Icon)
@@ -429,12 +423,10 @@ func (a *App) layoutResultText(gtx layout.Context, r search.Result, selected boo
 		descColor = color.NRGBA{R: 200, G: 200, B: 220, A: 255}
 	}
 
-	return layout.Center.Layout(
-		gtx,
+	return layout.Center.Layout(gtx,
 		func(gtx layout.Context) layout.Dimensions {
 			gtx.Constraints.Min.X = gtx.Constraints.Max.X
-			return layout.Flex{Axis: layout.Vertical}.Layout(
-				gtx,
+			return layout.Flex{Axis: layout.Vertical}.Layout(gtx,
 				layout.Rigid(
 					func(gtx layout.Context) layout.Dimensions {
 						label := material.Body1(a.theme, r.Name)
