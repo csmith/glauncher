@@ -14,7 +14,7 @@ import (
 
 	"chameth.com/glauncher/internal/assets"
 	"chameth.com/glauncher/internal/search"
-	xdesktop "chameth.com/x/desktop"
+	"chameth.com/glauncher/internal/system"
 	xgio "chameth.com/x/ui/gio"
 )
 
@@ -344,7 +344,7 @@ func launch(execLine string) error {
 		return errors.New("empty command")
 	}
 
-	return xdesktop.Launch(parts[0], parts[1:])
+	return system.Launch(parts[0], parts[1:])
 }
 
 func cleanExec(s string) string {

@@ -12,7 +12,7 @@ import (
 
 	"chameth.com/glauncher/internal/assets"
 	"chameth.com/glauncher/internal/search"
-	"chameth.com/x/desktop"
+	"chameth.com/glauncher/internal/system"
 	"github.com/bmatcuk/doublestar/v4"
 )
 
@@ -145,7 +145,7 @@ func launch(cmd, path string) error {
 	if len(parts) == 0 {
 		return errors.New("no command configured")
 	}
-	return desktop.Launch(parts[0], parts[1:])
+	return system.Launch(parts[0], parts[1:])
 }
 
 func commandLine(cmd, path string) []string {
