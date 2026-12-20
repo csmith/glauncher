@@ -5,7 +5,7 @@ go 1.27.4
 require (
 	chameth.com/x v0.0.8
 	gioui.org v0.10.3
-	github.com/bmatcuk/doublestar/v4 v4.10.4
+	github.com/bmatcuk/doublestar/v4 v4.10.7
 	github.com/csmith/config v1.5.0
 	github.com/stretchr/testify v1.12.1
 	golang.org/x/image v0.48.0
